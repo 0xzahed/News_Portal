@@ -1,26 +1,16 @@
 import React, { useState } from "react";
 import { FaNewspaper, FaGlobe } from "react-icons/fa";
 
-const Navbar = ({ onCountryChange }) => {
+const Navbar = ({ countries = [], onCountryChange }) => {
   const [selectedCountry, setSelectedCountry] = useState("");
-
-  const countries = [
-    { code: "us", name: "United States" },
-    { code: "gb", name: "United Kingdom" },
-    { code: "ca", name: "Canada" },
-    { code: "au", name: "Australia" },
-    { code: "in", name: "India" },
-    { code: "fr", name: "France" },
-    { code: "de", name: "Germany" },
-    { code: "jp", name: "Japan" },
-    { code: "br", name: "Brazil" },
-    { code: "mx", name: "Mexico" },
-  ];
 
   const handleCountryChange = (e) => {
     const country = e.target.value;
     setSelectedCountry(country);
-    onCountryChange(country);
+
+    if (onCountryChange) {
+      onCountryChange(country);
+    }
   };
 
   return (
@@ -58,13 +48,7 @@ const Navbar = ({ onCountryChange }) => {
           Global News Portal
         </h1>
 
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "0.5rem",
-          }}
-        >
+        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
           <label
             htmlFor="country-select"
             style={{

@@ -1,78 +1,77 @@
 import React from "react";
 import Newscard from "./Newscard";
 
-const Newslist = ({ articles }) => {
+const Newslist = ({ articles = [], pagination, onPageChange }) => {
   if (!articles || articles.length === 0) {
     return (
-      <div
-        style={{
-          maxWidth: "1200px",
-          margin: "0 auto",
-          padding: "3rem 2rem",
-          textAlign: "center",
-        }}
-      >
-        <div
-          style={{
-            fontSize: "4rem",
-            marginBottom: "1rem",
-          }}
-        >
-          📰
-        </div>
-        <h2
-          style={{
-            color: "#6b7280",
-            fontSize: "1.5rem",
-            fontWeight: "500",
-          }}
-        >
-          Select a country to view top headlines
+      <div className="max-w-7xl mx-auto px-8 py-20 text-center">
+        <h2 className="text-gray-600 text-3xl font-semibold mb-3">
+          No News Found
         </h2>
-        <p
-          style={{
-            color: "#9ca3af",
-            marginTop: "0.5rem",
-          }}
-        >
-          Choose from the dropdown menu above to get started
+        <p className="text-gray-400 text-lg">
+          Use the filters above to search for news articles
+        </p>
+        <p className="text-gray-400 mt-2">
+          Select a country, category, or enter a search term to get started
         </p>
       </div>
     );
   }
 
   return (
-    <div
-      style={{
-        maxWidth: "1200px",
-        margin: "0 auto",
-        padding: "2rem",
-      }}
-    >
-      <h2
-        style={{
-          fontSize: "2rem",
-          fontWeight: "bold",
-          color: "#1f2937",
-          marginBottom: "1.5rem",
-          textAlign: "center",
-        }}
-      >
-        Top Headlines ({articles.length} articles)
-      </h2>
+    <div className="container mx-auto px-4 py-8 max-w-7xl">
+      <div className="mb-8 text-center">
+        <h2 className="text-2xl font-bold text-gray-800 mb-2">
+          {pagination?.total
+            ? pagination.total.toLocaleString()
+            : articles.length}{" "}
+          Articles Found
+        </h2>
+        <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-indigo-500 mx-auto rounded"></div>
+      </div>
 
+      {/* 3 Column Grid Layout */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
-          gap: "1.5rem",
-          marginTop: "2rem",
+          gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+          gap: "24px",
         }}
       >
         {articles.map((article, index) => (
-          <Newscard key={index} article={article} />
+          <Newscard key={article?._id || index} article={article} />
         ))}
       </div>
+
+      {pagination?.totalPages > 1 && (
+        <div className="mt-12 flex justify-center items-center gap-3">
+          <button
+            onClick={() => onPageChange?.(pagination.page - 1)}
+            disabled={pagination.page === 1}
+            className="px-6 py-3 bg-purple-500 text-white rounded-lg font-medium disabled:bg-gray-300 disabled:cursor-not-allowed hover:bg-purple-600 transition-all shadow-md hover:shadow-lg"
+          >
+            ← Previous
+          </button>
+
+          <div className="flex items-center gap-2">
+            <span className="px-5 py-3 bg-white border-2 border-purple-500 text-purple-600 font-semibold rounded-lg shadow-sm">
+              {pagination.page}
+            </span>
+            <span className="text-gray-500 font-medium">of</span>
+            <span className="px-5 py-3 bg-gray-100 text-gray-700 font-semibold rounded-lg">
+              {pagination.totalPages}
+            </span>
+          </div>
+
+          <button
+            onClick={() => onPageChange?.(pagination.page + 1)}
+            disabled={pagination.page === pagination.totalPages}
+            className="px-6 py-3 bg-purple-500 text-white rounded-lg font-medium disabled:bg-gray-300 disabled:cursor-not-allowed hover:bg-purple-600 transition-all shadow-md hover:shadow-lg"
+          >
+            Next →
+          </button>
+        </div>
+      )}
     </div>
   );
 };
